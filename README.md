@@ -30,6 +30,7 @@ Tested on Debian trixie (Raspberry Pi OS).
 ## Development
 
 Tests run with Molecule in a Debian trixie container running systemd and sshd, set up as Raspberry Pi Imager leaves a Pi, with cloud-init's drop-in switching password logins on.
+Before the role is converged, it is dry-run (`--check`) on the fresh container, so a role that cannot complete a dry run on a fresh host fails the tests.
 They log in over SSH: only key logins are offered, a key login works, root is refused even with a valid key, and the role stops for a user with no key.
 
 ```sh
